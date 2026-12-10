@@ -1,0 +1,39 @@
+
+model_configs:
+  architecture_variant: glosnet
+  protein_model_name_or_path: facebook/esm2_t30_150M_UR50D
+  drug_model_name_or_path: "DeepChem/ChemBERTa-77M-MTR"
+  model_hyperparameters:
+    use_precomputed_protein_embeddings: true
+    normalize_labels: false
+    learning_rate: 0.001
+    warmup_steps_ratio: 0.06
+    protein_max_seq_len: 1000
+    drug_max_seq_len: 100
+    gradient_accumulation_steps: 8
+    projected_size: 256
+    projected_dropout: 0.1
+    relu_before_cosine: false
+    interaction_dim: 128
+    patch_radius: 10.0
+    top_k: 32
+    local_hidden_size: 128
+    fusion_hidden_size: 256
+    dropout: 0.1
+    structural_matrix_dir: matrices/amirhallaji_kiba
+  protein_fine_tuning_type: null
+  protein_peft_hyperparameters: null
+  drug_fine_tuning_type: null
+  drug_peft_hyperparameters: null
+  loss_function: mse
+dataset_configs:
+  dataset_name: KIBA
+  split_method: random
+  harmonize_affinities_mode: null
+training_configs:
+  random_seed: 0
+  device: 0
+  patience: 50
+  epochs: 500
+  batch_size: 32
+  outputs_dir: "outputs/GLoSNeT/KIBA"

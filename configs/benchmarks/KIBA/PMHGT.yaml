@@ -1,0 +1,59 @@
+model_configs:
+  architecture_variant: pmhgt
+  protein_model_name_or_path: facebook/esm2_t30_150M_UR50D
+  drug_model_name_or_path: "DeepChem/ChemBERTa-77M-MTR"
+
+  model_hyperparameters:
+    normalize_labels: false
+    learning_rate: 0.0001          # reference default; PMHGT is LR-sensitive
+    warmup_steps_ratio: 0.06
+    protein_max_seq_len: 1200
+    gradient_accumulation_steps: 8
+    drug_max_seq_len: 100
+
+    # --- PMHGT-specific ---
+    pmhgt_hidden_dim: 256
+    pmhgt_lstm_dim: 128
+    pmhgt_embed_dim: 256
+    pmhgt_n_heads: 8
+    pmhgt_bilstm_layers: 2
+    pmhgt_dropout: 0.2
+    pmhgt_sge_groups_d: 32
+    pmhgt_sge_groups_p: 32
+    pmhgt_graph_hidden_dim: 512
+    pmhgt_can_heads_d: 4
+    pmhgt_can_heads_p: 4
+    pmhgt_can_group_d: 1
+    pmhgt_can_group_p: 1
+    pmhgt_drug_graph_featurization: ogb
+    pmhgt_drug_vocab_size: 50265
+    pmhgt_protein_vocab_size: 33
+    pmhgt_drug_supernodes: 200
+    pmhgt_protein_supernodes: 2000
+    pmhgt_hgt_heads: 8
+    pmhgt_unimol_embedding_dir: precomputed_embeddings/unimol
+
+    # --- precomputed protein resources ---
+    pmhgt_distance_matrix_dir: matrices/amirhallaji_kiba
+    pmhgt_embedding_dir: precomputed_embeddings/protein
+    pmhgt_contact_threshold: 8.0
+    pmhgt_add_sequential_edges: true
+
+  protein_fine_tuning_type: null
+  protein_peft_hyperparameters: null
+  drug_fine_tuning_type: null
+  drug_peft_hyperparameters: null
+  loss_function: mse
+
+dataset_configs:
+  dataset_name: KIBA
+  split_method: random
+  harmonize_affinities_mode: null
+
+training_configs:
+  random_seed: 0
+  device: 0
+  patience: 50
+  epochs: 500
+  batch_size: 32
+  outputs_dir: "outputs/benchmarks/KIBA/PMHGT"

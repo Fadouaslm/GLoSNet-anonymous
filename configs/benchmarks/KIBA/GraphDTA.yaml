@@ -1,0 +1,53 @@
+dataset_configs:
+  dataset_name: KIBA
+  harmonize_affinities_mode: null
+  split_method: "random"  # Options: "random", "cold_protein", "cold_drug"
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+training_configs:
+  random_seed: 0
+  batch_size: 32
+  epochs: 500
+  patience: 50
+  save_last_checkpoint: true
+  resume_from_checkpoint: null
+  outputs_dir: "outputs/benchmarks/KIBA/GraphDTA"
+
+model_configs:
+  architecture_variant: "graphdta_gat_gcn"
+  loss_function: "mse"  # Options: "mse", "huber"
+  checkpoint_path: null
+
+  # Set fine-tuning to none since GraphDTA uses internal CNN/Embedding layers
+  protein_fine_tuning_type: null
+  drug_fine_tuning_type: null
+  protein_peft_hyperparameters: null
+  drug_peft_hyperparameters: null
+
+  # Placeholder model paths (required by trainer setup)
+  protein_model_name_or_path: facebook/esm2_t30_150M_UR50D
+  drug_model_name_or_path: "DeepChem/ChemBERTa-77M-MTR"
+
+
+  model_hyperparameters:
+    learning_rate: 0.001
+    warmup_steps_ratio: 0.06
+    gradient_accumulation_steps: 8
+    normalize_labels: false
+    structural_matrix_dir: matrices/amirhallaji_kiba
+
+    # Input Sequence Constraints
+    protein_max_seq_len: 1000  # Truncated sequence max length (Davis: 1210, KIBA: 1310)
+    drug_max_seq_len: 100      # Zero-padded SMILES character length
+
+    # GraphDTA Hyperparameters
+    graphdta_num_atom_features: 78
+    graphdta_embed_dim: 128
+    graphdta_n_filters: 32
+    graphdta_dropout: 0.2
+    graphdta_pool_len: 121
+    graphdta_drug_graph_dir: precomputed_embeddings/drug_graphs
+
+
